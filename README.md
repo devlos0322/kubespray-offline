@@ -24,6 +24,20 @@ This supports:
 
 Note: RHEL8 support is dropped from Kubespray 2.29.0.
 
+### Kubernetes version
+
+The default `KUBESPRAY_VERSION` in `target-scripts/config.sh` pins a Kubespray master commit
+that deploys **Kubernetes 1.37.4**, because no Kubespray release supports Kubernetes 1.37 yet
+(Kubespray 2.32.x supports up to 1.36). Set `KUBESPRAY_VERSION=2.32.0` to use the latest release instead.
+
+This Kubespray version requires Ansible 14 (ansible-core 2.21), which needs **Python 3.12 - 3.14**
+on the Ansible control node:
+
+- RHEL / AlmaLinux / Rocky Linux 9: `python3.12` from AppStream (9.4 or later)
+- Ubuntu 22.04: `python3.12` is not in the official repository, so it is downloaded from
+  the [deadsnakes PPA](https://launchpad.net/~deadsnakes/+archive/ubuntu/ppa) and mirrored
+  into the offline deb repository.
+
 ## Download offline files
 
 Note: You must execute this process on same OS of k8s target nodes.
@@ -92,8 +106,8 @@ You can configure port number of nginx and private registry in config.sh.
 Create and activate venv:
 
     # Example
-    $ python3.11 -m venv ~/.venv/3.11
-    $ source ~/.venv/3.11/bin/activate
+    $ python3.12 -m venv ~/.venv/3.12
+    $ source ~/.venv/3.12/bin/activate
     $ python --version   # check python version
 
 Extract kubespray and apply patches:

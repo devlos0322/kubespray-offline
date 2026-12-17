@@ -1,7 +1,8 @@
 #FROM ubuntu:20.04
 #RUN apt update && apt install -y python3 python3-pip python3-selinux && apt clean
 
-FROM python:3.8-slim
+# Ansible 14 (ansible-core 2.21) requires python 3.12 - 3.14
+FROM python:3.12-slim
 
 RUN apt update \
     && apt install -y openssh-client sshpass \

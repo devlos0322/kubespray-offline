@@ -46,6 +46,8 @@ calico_crds_download_url: "{{ files_repo }}/kubernetes/calico/crds.yaml"
 
 # If using cilium
 ciliumcli_download_url: "{{ files_repo }}/cilium-cli/v{{ cilium_cli_version }}/cilium-linux-{{ image_arch }}.tar.gz"
+# cilium helm chart (used when cilium_install_local_chart is true)
+cilium_chart_download_url: "{{ files_repo }}/cilium-{{ cilium_version }}.tgz"
 
 # helm
 helm_download_url: "{{ files_repo }}/helm-v{{ helm_version }}-linux-{{ image_arch }}.tar.gz"
@@ -54,7 +56,7 @@ helm_download_url: "{{ files_repo }}/helm-v{{ helm_version }}-linux-{{ image_arc
 crun_download_url: "{{ files_repo }}/crun-{{ crun_version }}-linux-{{ image_arch }}"
 
 # kata
-kata_containers_download_url: "{{ files_repo }}/kata-static-{{ kata_containers_version }}-{{ image_arch }}.tar.xz"
+kata_containers_download_url: "{{ files_repo }}/kata-static-{{ kata_containers_version }}-{{ image_arch }}.tar.zst"
 
 # Containerd
 runc_download_url: "{{ files_repo }}/runc/v{{ runc_version }}/runc.{{ image_arch }}"
@@ -70,7 +72,8 @@ gvisor_runsc_download_url: "{{ files_repo }}/gvisor/{{ gvisor_version }}/{{ ansi
 gvisor_containerd_shim_runsc_download_url: "{{ files_repo }}/gvisor/{{ gvisor_version }}/{{ ansible_architecture }}/containerd-shim-runsc-v1"
 
 # others
-youki_download_url: "{{ files_repo }}/youki-{{ youki_version }}-{{ ansible_architecture }}-gnu.tar.gz"
+youki_download_url: "{{ files_repo }}/youki-{{ youki_version }}-{{ ansible_architecture }}-musl.tar.gz"
+# yq: only used by kubespray <= 2.32
 yq_download_url: "{{ files_repo }}/yq/v{{ yq_version }}/yq_linux_{{ image_arch }}"
 
 # cri-dockerd: only if you set container_manager: docker

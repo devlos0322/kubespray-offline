@@ -106,7 +106,9 @@ generate_list
 mkdir -p $FILES_DIR
 
 cp "${KUBESPRAY_DIR}/contrib/offline/temp/files.list" "$FILES_DIR/"
-cp "${KUBESPRAY_DIR}/contrib/offline/temp/images.list" "$IMAGES_DIR/"
+# Remove duplicated entries (e.g. calico >= 3.33 uses the single `calico/calico`
+# image for cni/kube-controllers/typha/apiserver), keeping the original order.
+awk '!seen[$0]++' "${KUBESPRAY_DIR}/contrib/offline/temp/images.list" > "$IMAGES_DIR/images.list"
 
 # download files
 files=$(cat ${FILES_DIR}/files.list)

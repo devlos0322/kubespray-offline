@@ -1,5 +1,17 @@
 # ChangeLogs
 
+## Unreleased
+
+- Support Kubernetes 1.37.4: pin Kubespray master commit `aa1a17a6` (no Kubespray release supports 1.37 yet)
+- Update runc 1.5.3, containerd 2.3.8, nerdctl 2.4.3, CNI plugins 1.10.0
+- Update requirements.txt for Ansible 14 (ansible-core 2.21)
+- Use Python 3.12 on RHEL 8/9 and Ubuntu 20.04/22.04 (Ansible 14 requires Python 3.12+)
+    - Ubuntu 22.04: python3.12 is downloaded from deadsnakes PPA
+- Drop Python 3.11 from PyPI mirror
+- Update offline.yml: add `cilium_chart_download_url`, youki musl archive, fix kata archive extension (`.tar.zst`)
+- Remove duplicated entries from images.list (calico 3.33 consolidated images)
+- Update ansible container base image to python:3.12-slim
+
 ## v2.32.0-0 - 2026/09/22
 
 - Update Kubespray 2.32.0

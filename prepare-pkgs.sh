@@ -62,9 +62,13 @@ else
             # Prepare for podman
             echo "deb http://download.opensuse.org/repositories/devel:/kubic:/libcontainers:/stable/xUbuntu_${VERSION_ID}/ /" | $sudo tee /etc/apt/sources.list.d/devel:kubic:libcontainers:stable.list
             curl -SL https://download.opensuse.org/repositories/devel:kubic:libcontainers:stable/xUbuntu_${VERSION_ID}/Release.key | $sudo apt-key add -
-
-            # Prepare for latest python3
-            sudo add-apt-repository ppa:deadsnakes/ppa -y || exit 1
+            ;;
+    esac
+    case "$VERSION_ID" in
+        20.04|22.04)
+            # Prepare for latest python3 (python${PY} is not in the official repo).
+            # The packages are also mirrored into the offline deb repo by create-repo.sh.
+            $sudo add-apt-repository ppa:deadsnakes/ppa -y || exit 1
             $sudo apt update
             ;;
     esac
