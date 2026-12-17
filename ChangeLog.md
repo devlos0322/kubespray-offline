@@ -10,6 +10,8 @@
 - Drop Python 3.11 from PyPI mirror
 - Update offline.yml: add `cilium_chart_download_url`, youki musl archive, fix kata archive extension (`.tar.zst`)
 - Fix offline.yml: `etcd_download_url` was hard-coded to amd64, use `image_arch` (arm64 support)
+- Fix offline-repo playbook: disable OS default repositories on target nodes (RHEL: `/etc/yum.repos.d/*.repo`,
+  Ubuntu 24.04+: `ubuntu.sources`). Can be disabled with `offline_repo_disable_default_repos=false`
 - Remove duplicated entries from images.list (calico 3.33 consolidated images)
 - Update ansible container base image to python:3.12-slim
 

@@ -7,11 +7,29 @@
   shell:
     cmd: if [ -e sources.list -a ! -e sources.list.original ]; then /bin/mv sources.list sources.list.original; fi
     chdir: /etc/apt/
+  when: offline_repo_disable_default_repos | bool
 
 - name: Delete sources.list
   file:
     path: /etc/apt/sources.list
     state: absent
+  when: offline_repo_disable_default_repos | bool
+
+# Ubuntu 24.04 or later uses deb822 format: /etc/apt/sources.list.d/ubuntu.sources
+- name: Backup ubuntu.sources
+  shell:
+    cmd: if [ -s ubuntu.sources -a ! -e ubuntu.sources.original ]; then /bin/cp ubuntu.sources ubuntu.sources.original; fi
+    chdir: /etc/apt/sources.list.d/
+  when: offline_repo_disable_default_repos | bool
+
+- name: Empty ubuntu.sources
+  copy:
+    content: ""
+    dest: /etc/apt/sources.list.d/ubuntu.sources
+  when:
+    - offline_repo_disable_default_repos | bool
+    - ansible_distribution == "Ubuntu"
+    - ansible_distribution_version is version('24.04', '>=')
 
 - name: Install offline apt repo
   apt_repository:

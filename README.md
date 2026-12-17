@@ -144,6 +144,10 @@ Then execute `offline-repo.yml` playbook.
     $ cd ${kubespray_dir}
     $ ansible-playbook -i ${your_inventory_file} offline-repo.yml
 
+This playbook also disables the OS default repositories on all target nodes (renamed to `*.original`),
+like `setup-offline.sh` does on the installer node, because unreachable mirrors make dnf/apt hang or fail
+in an air-gapped network. Set `offline_repo_disable_default_repos=false` to keep them.
+
 ### Run kubespray
 
 Run kubespray ansible playbook.

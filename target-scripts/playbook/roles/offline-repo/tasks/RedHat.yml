@@ -1,3 +1,20 @@
+- name: Find default yum repos
+  find:
+    paths: /etc/yum.repos.d
+    patterns: "*.repo"
+    excludes: offline.repo
+  register: default_yum_repos
+  when: offline_repo_disable_default_repos | bool
+
+- name: Disable default yum repos
+  command:
+    cmd: "/bin/mv {{ item.path }} {{ item.path }}.original"
+    removes: "{{ item.path }}"
+  loop: "{{ default_yum_repos.files | default([]) }}"
+  loop_control:
+    label: "{{ item.path }}"
+  when: offline_repo_disable_default_repos | bool
+
 - name: Install offline yum repo
   yum_repository:
     file: offline

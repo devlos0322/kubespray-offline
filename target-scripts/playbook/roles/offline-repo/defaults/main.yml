@@ -1,2 +1,7 @@
 yum_repo: http://localhost/rpms
 ubuntu_repo: http://localhost/debs
+
+# Disable the OS default repositories (rename them to *.original), as
+# setup-offline.sh does on the installer node. In an air-gapped network the
+# default mirrors are unreachable, and dnf/apt would hang on timeouts or fail.
+offline_repo_disable_default_repos: true
